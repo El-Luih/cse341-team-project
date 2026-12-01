@@ -51,7 +51,7 @@ export async function register(req, res) {
           error: 'Unable to complete login.'
         });
       }
-      return res.redirect('/');
+      return res.redirect('/dashboard');
     });
   } catch (error) {
     if (error.code === 11000) {
@@ -118,7 +118,7 @@ export async function login(req, res) {
           error: 'Unable to complete login.'
         });
       }
-      return res.redirect('/');
+      return res.redirect(req.session.user.role === 'admin' ? '/admin' : '/dashboard');
     });
   } catch (error) {
     console.error('Login failed:', error);
@@ -145,4 +145,12 @@ export function logout(req, res) {
 
 export function adminDashboard(req, res) {
   return res.render('admin', { title: 'Admin Dashboard' });
+}
+
+export function userDashboard(req, res) {
+  return res.render('dashboard', { title: 'Your Dashboard' });
+}
+
+export function usersAdminPage(req, res) {
+  return res.render('users-admin', { title: 'User Administration' });
 }

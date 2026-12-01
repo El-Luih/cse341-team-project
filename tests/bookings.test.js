@@ -106,7 +106,7 @@ describe('Bookings', () => {
       expect.arrayContaining([expect.objectContaining({ id: booking.id })])
     );
 
-    const confirmationResponse = await request(app).get(`/trips/bookings/${booking.id}`);
+    const confirmationResponse = await adminAgent.get(`/trips/bookings/${booking.id}`);
     expect(confirmationResponse.status).toBe(200);
     expect(confirmationResponse.text).toContain(booking.id);
   });

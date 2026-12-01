@@ -1,6 +1,6 @@
 import { getDb } from '../db/connect.js';
 import { generateBookingReference } from '../includes/helpers.js';
-import { getAllBookings as findAllBookings, getBookingById as findBookingById, createBooking } from '../models/bookings.js';
+import { getAllBookings as findAllBookings, getBookingById as findBookingById, createBooking, getBookingsByPassengerEmail as findBookingsByPassengerEmail } from '../models/bookings.js';
 import Schedule from '../models/schemas/schedules.js';
 import Trip from '../models/schemas/trips.js';
 
@@ -48,6 +48,7 @@ export async function processBookingRequest(req, res) {
 
     const booking = await createBooking({
       id: generateBookingReference(),
+      createdBy: req.user?.id || null,
       createdAt: new Date(),
       scheduleId: Number(req.body.scheduleId),
       tripId: req.body.tripId,
@@ -90,11 +91,44 @@ export async function bookingConfirmationPage(req, res, next) {
       throw error;
     }
 
+    const isAdmin = req.user.role === 'admin';
+    const isCreator = booking.createdBy?.toString() === req.user.id;
+    const userPassengers = booking.passengers.filter((passenger) =>
+      passenger.email.toLowerCase() === req.user.email.toLowerCase()
+    );
+    if (!isAdmin && !isCreator && userPassengers.length === 0) {
+      return res.status(403).render('errors/403', {
+        title: 'Forbidden',
+        error: 'Forbidden'
+      });
+    }
+
+    const visibleBooking = isAdmin || isCreator
+      ? booking
+      : {
+        ...booking,
+        passengers: booking.passengers.map((passenger) =>
+          passenger.email.toLowerCase() === req.user.email.toLowerCase()
+            ? passenger
+            : { firstName: passenger.firstName, lastName: passenger.lastName }
+        )
+      };
+
     return res.render('trips/confirm', {
       title: 'Booking Confirmation',
-      confirmation: booking
+      confirmation: visibleBooking
     });
   } catch (error) {
     return next(error);
+  }
+}
+
+export async function getMyBookings(req, res) {
+  try {
+    const bookings = await findBookingsByPassengerEmail(req.user.email);
+    return res.status(200).json(bookings);
+  } catch (error) {
+    console.error('Error fetching user bookings:', error);
+    return res.status(500).json({ error: 'Failed to fetch user bookings' });
   }
 }

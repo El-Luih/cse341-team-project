@@ -1,0 +1,114 @@
+.user-dashboard {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+}
+
+.dashboard-heading {
+    border-bottom: 1px solid var(--clr-border);
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-lg);
+}
+
+.dashboard-kicker {
+    color: var(--clr-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+    text-transform: uppercase;
+}
+
+.dashboard-heading h1,
+.user-dashboard > h1 {
+    color: var(--clr-text-primary);
+    font-size: var(--font-size-2xl);
+    margin: 0 0 var(--space-sm);
+}
+
+.dashboard-intro {
+    color: var(--clr-text-secondary);
+    margin: 0;
+}
+
+.dashboard-admin-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-2xl);
+}
+
+.dashboard-admin-links a {
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    color: var(--clr-primary);
+    padding: var(--space-sm) var(--space-md);
+    text-decoration: none;
+}
+
+.dashboard-admin-links a:hover,
+.dashboard-admin-links a:focus-visible {
+    background: var(--clr-accent-secondary);
+    text-decoration: underline;
+}
+
+.dashboard-bookings h2 {
+    color: var(--clr-text-primary);
+    font-size: var(--font-size-xl);
+    margin: 0 0 var(--space-md);
+}
+
+.my-bookings-list {
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.my-booking {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+}
+
+.my-booking-heading {
+    align-items: baseline;
+    border-bottom: 1px solid var(--clr-border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    justify-content: space-between;
+    padding-bottom: var(--space-sm);
+}
+
+.my-booking-heading h3 {
+    color: var(--clr-text-primary);
+    font-size: var(--font-size-lg);
+    margin: 0;
+}
+
+.my-booking-heading span {
+    color: var(--clr-text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+}
+
+.my-booking dl {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    margin: var(--space-md) 0 0;
+}
+
+.my-booking dl div {
+    min-width: 0;
+}
+
+.my-booking dt {
+    color: var(--clr-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.my-booking dd {
+    color: var(--clr-text-primary);
+    margin: 0;
+    overflow-wrap: anywhere;
+}

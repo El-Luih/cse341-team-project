@@ -1,0 +1,38 @@
+<%- include('./partials/header') %>
+<section class="user-dashboard">
+    <header class="dashboard-heading">
+        <p class="dashboard-kicker">Your account</p>
+        <h1>Welcome, <%= user.name %></h1>
+        <p class="dashboard-intro">Your bookings, all in one place.</p>
+    </header>
+
+    <nav class="dashboard-admin-links" aria-label="Administration">
+        <a href="/bookings-admin">Booking administration</a>
+        <a href="/users-admin">User administration</a>
+    </nav>
+
+    <section class="dashboard-bookings" aria-labelledby="my-bookings-heading">
+        <h2 id="my-bookings-heading">My bookings</h2>
+        <p id="my-bookings-loading">Loading your bookings...</p>
+        <p id="my-bookings-error" role="alert" hidden></p>
+        <p id="my-bookings-empty" hidden>You do not have any bookings yet.</p>
+        <div id="my-bookings-list" class="my-bookings-list"></div>
+    </section>
+</section>
+
+<template id="my-booking-template">
+    <article class="my-booking">
+        <div class="my-booking-heading">
+            <h3 data-field="trip"></h3>
+            <span data-field="reference"></span>
+        </div>
+        <dl>
+            <div><dt>Travel day</dt><dd data-field="day"></dd></div>
+            <div><dt>Ticket class</dt><dd data-field="ticket"></dd></div>
+            <div><dt>Passengers</dt><dd data-field="passengers"></dd></div>
+            <div><dt>Booked</dt><dd data-field="created"></dd></div>
+        </dl>
+    </article>
+</template>
+<script src="/js/dashboard.js" defer></script>
+<%- include('./partials/footer') %>

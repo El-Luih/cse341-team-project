@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { trainsApi } from '../controllers/trains.js';
 import { getTripById, getAllTrips } from '../controllers/trips.js';
 import { getSchedulesForTrip, getSchedulesForTripAndMonth } from '../controllers/schedules.js';
-import { getAllBookings, processBookingRequest } from '../controllers/bookings.js';
+import { getMyBookings, getAllBookings, processBookingRequest } from '../controllers/bookings.js';
 import { requireApiLogin, requireApiRole } from '../middleware/auth.js';
 
 const router = Router();
@@ -181,5 +181,22 @@ router.get('/api/trips/:id/schedules', requireApiLogin, (req, res) => {
  */
 router.get('/api/bookings', requireApiRole('admin'), getAllBookings);
 router.post('/api/bookings', processBookingRequest);
+
+/**
+ * @swagger
+ * /api/bookings/mine:
+ *   get:
+ *     summary: Retrieve bookings containing the authenticated user's passenger email
+ *     tags:
+ *       - Bookings
+ *     responses:
+ *       200:
+ *         description: The authenticated user's bookings
+ *       401:
+ *         description: Authentication required
+ *       500:
+ *         description: Unexpected server or database error
+ */
+router.get('/api/bookings/mine', requireApiLogin, getMyBookings);
 
 export default router;

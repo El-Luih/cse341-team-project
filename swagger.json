@@ -232,6 +232,25 @@
           }
         }
       }
+    },
+    "/api/bookings/mine": {
+      "get": {
+        "summary": "Retrieve bookings containing the authenticated user's passenger email",
+        "tags": [
+          "Bookings"
+        ],
+        "responses": {
+          "200": {
+            "description": "The authenticated user's bookings"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "500": {
+            "description": "Unexpected server or database error"
+          }
+        }
+      }
     }
   },
   "components": {},

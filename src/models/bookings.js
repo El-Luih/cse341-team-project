@@ -47,3 +47,18 @@ export async function getAllBookings() {
 export async function getBookingById(id) {
   return Booking.findOne({ id }).lean();
 }
+
+export async function getBookingsByPassengerEmail(email) {
+  const normalizedEmail = email.trim().toLowerCase();
+  const bookings = await Booking.find({ 'passengers.email': normalizedEmail })
+    .select('id createdAt tripId scheduleId ticketClass selectedDay passengers.firstName passengers.lastName passengers.email')
+    .sort({ createdAt: -1 })
+    .lean();
+
+  return bookings.map((booking) => ({
+    ...booking,
+    passengers: booking.passengers.map((passenger) => passenger.email === normalizedEmail
+      ? passenger
+      : { firstName: passenger.firstName, lastName: passenger.lastName })
+  }));
+}

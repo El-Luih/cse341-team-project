@@ -32,7 +32,7 @@ describe('Core authentication', () => {
     const response = await registerUser(agent);
 
     expect(response.status).toBe(302);
-    expect(response.headers.location).toBe('/');
+    expect(response.headers.location).toBe('/dashboard');
 
     const user = await User.findOne({ email: 'customer@example.com' }).populate('role');
     expect(user).not.toBeNull();
@@ -60,6 +60,7 @@ describe('Core authentication', () => {
       password: 'password123'
     });
     expect(loginResponse.status).toBe(302);
+    expect(loginResponse.headers.location).toBe('/dashboard');
 
     const homeResponse = await agent.get('/');
     expect(homeResponse.text).toContain('Returning User');
@@ -103,10 +104,12 @@ describe('Core authentication', () => {
     });
 
     const agent = request.agent(app);
-    await agent.post('/login').send({
+    const loginResponse = await agent.post('/login').send({
       email: 'admin@example.com',
       password: 'password123'
     });
+    expect(loginResponse.status).toBe(302);
+    expect(loginResponse.headers.location).toBe('/admin');
 
     const response = await agent.get('/admin');
     expect(response.status).toBe(200);

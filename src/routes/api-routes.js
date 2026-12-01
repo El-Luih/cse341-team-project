@@ -3,9 +3,99 @@ import { trainsApi } from '../controllers/trains.js';
 import { getTripById, getAllTrips } from '../controllers/trips.js';
 import { getSchedulesForTrip, getSchedulesForTripAndMonth } from '../controllers/schedules.js';
 import { getMyBookings, getAllBookings, processBookingRequest } from '../controllers/bookings.js';
+import { deleteUser, listUsers, updateUser } from '../controllers/users.js';
 import { requireApiLogin, requireApiRole } from '../middleware/auth.js';
 
 const router = Router();
+
+/**
+ * @swagger
+ * /api/users:
+ *   get:
+ *     summary: List users visible to the authenticated user
+ *     description: Administrators receive all users. Other users receive only their own record. Password hashes are never returned.
+ *     tags:
+ *       - Users
+ *     responses:
+ *       200:
+ *         description: An array of safe user profiles
+ *       401:
+ *         description: Authentication required
+ *       500:
+ *         description: Unexpected server or database error
+ */
+router.get('/api/users', requireApiLogin, listUsers);
+
+/**
+ * @swagger
+ * /api/users/{id}:
+ *   patch:
+ *     summary: Update a user's profile
+ *     description: Users may update their own profile; administrators may update any user's profile. Role and password fields cannot be changed through this endpoint.
+ *     tags:
+ *       - Users
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *               username:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *                 format: email
+ *     responses:
+ *       200:
+ *         description: Updated user profile
+ *       400:
+ *         description: Invalid ID or profile fields
+ *       401:
+ *         description: Authentication required
+ *       403:
+ *         description: User may update only their own profile
+ *       404:
+ *         description: User not found
+ *       409:
+ *         description: Username or email is already in use
+ *       500:
+ *         description: Unexpected server or database error
+ *   delete:
+ *     summary: Delete a user
+ *     description: Users may delete their own account; administrators may delete any account.
+ *     tags:
+ *       - Users
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       204:
+ *         description: User deleted
+ *       400:
+ *         description: Invalid user ID
+ *       401:
+ *         description: Authentication required
+ *       403:
+ *         description: User may delete only their own account
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Unexpected server or database error
+ */
+router.patch('/api/users/:id', requireApiLogin, updateUser);
+router.delete('/api/users/:id', requireApiLogin, deleteUser);
 
 /**
  * @swagger

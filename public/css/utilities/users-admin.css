@@ -1,0 +1,133 @@
+.users-admin {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+}
+
+.users-admin-heading {
+    border-bottom: 1px solid var(--clr-border);
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-lg);
+}
+
+.users-admin-kicker {
+    color: var(--clr-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+    text-transform: uppercase;
+}
+
+.users-admin-heading h1 {
+    color: var(--clr-text-primary);
+    font-size: var(--font-size-2xl);
+    margin: 0;
+}
+
+.users-list {
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.user-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    min-width: 0;
+    padding: var(--space-lg);
+}
+
+.user-card-heading {
+    align-items: baseline;
+    border-bottom: 1px solid var(--clr-border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    justify-content: space-between;
+    padding-bottom: var(--space-sm);
+}
+
+.user-card-heading h2,
+.user-edit-card h2 {
+    color: var(--clr-text-primary);
+    font-size: var(--font-size-lg);
+    margin: 0;
+}
+
+.user-card-heading span {
+    background: var(--clr-accent-secondary);
+    border-radius: var(--radius-sm);
+    color: var(--clr-primary);
+    font-size: var(--font-size-sm);
+    padding: var(--space-xs) var(--space-sm);
+    text-transform: capitalize;
+}
+
+.user-card dl {
+    display: grid;
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+}
+
+.user-card dt {
+    color: var(--clr-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.user-card dd {
+    color: var(--clr-text-primary);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.user-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.user-card-actions button {
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    padding: var(--space-sm) var(--space-md);
+}
+
+.save-user-button,
+.edit-user-button {
+    background: var(--clr-primary);
+    color: white;
+}
+
+.delete-user-button {
+    background: transparent;
+    color: #a52a2a;
+}
+
+.cancel-user-button {
+    background: var(--clr-surface);
+    color: var(--clr-text-primary);
+}
+
+.user-edit-form {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.user-edit-form label {
+    display: grid;
+    font-weight: 700;
+    gap: var(--space-xs);
+}
+
+.user-edit-form input {
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    min-height: 2.5rem;
+    padding: var(--space-sm);
+}
+
+.user-edit-error {
+    color: #a52a2a;
+    margin: 0;
+}

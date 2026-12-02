@@ -35,14 +35,14 @@ describe('User dashboard', () => {
     expect(bookingsResponse.body).toEqual({ error: 'Authentication required' });
   });
 
-  test('standard dashboard welcomes the user and includes admin destinations', async () => {
+  test('standard dashboard welcomes the user and includes account destinations', async () => {
     const agent = await createCustomerAgent();
     const response = await agent.get('/dashboard');
 
     expect(response.status).toBe(200);
     expect(response.text).toContain('Welcome, Dashboard Customer');
-    expect(response.text).toContain('href="/bookings-admin"');
-    expect(response.text).toContain('href="/users-admin"');
+    expect(response.text).not.toContain('href="/bookings-admin"');
+    expect(response.text).toContain('href="/users-admin">My account</a>');
     expect(response.text).toContain('href="/dashboard">Dashboard</a>');
     expect(response.text).toContain('action="/logout"');
     expect(response.text).not.toContain('href="/login">Log in</a>');
@@ -128,14 +128,6 @@ describe('User dashboard', () => {
     expect(forbiddenResponse.text).toContain('Forbidden');
   });
 
-  test('user administration destination remains admin-only', async () => {
-    const agent = await createCustomerAgent();
-    const response = await agent.get('/users-admin');
-
-    expect(response.status).toBe(403);
-    expect(response.text).toContain('Forbidden');
-  });
-
   test('booking confirmation shows the full passenger roster but protects other passengers\' contacts', async () => {
     const agent = await createCustomerAgent();
     const ownBooking = await createBooking({
@@ -187,5 +179,13 @@ describe('User dashboard', () => {
     expect(confirmationResponse.status).toBe(200);
     expect(confirmationResponse.text).toContain(bookingResponse.body.id);
     expect(confirmationResponse.text).toContain('family-member@example.com');
+  });
+
+  test('customer can open account management', async () => {
+    const agent = await createCustomerAgent();
+    const response = await agent.get('/users-admin');
+
+    expect(response.status).toBe(200);
+    expect(response.text).toContain('My Account');
   });
 });

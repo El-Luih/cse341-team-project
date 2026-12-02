@@ -1,6 +1,58 @@
 <%- include('./partials/header') %>
-<section class="user-dashboard">
-    <h1>User Administration</h1>
-    <p>User management tools will be available here.</p>
+<section class="users-admin">
+    <header class="users-admin-heading">
+        <p class="users-admin-kicker"><%= user.role === 'admin' ? 'Administration' : 'Your account' %></p>
+        <h1><%= user.role === 'admin' ? 'User Administration' : 'My Account' %></h1>
+    </header>
+
+    <p id="users-loading">Loading users...</p>
+    <p id="users-error" role="alert" hidden></p>
+    <p id="users-empty" hidden>No users are available.</p>
+    <div id="users-list" class="users-list" aria-live="polite" data-current-user-id="<%= user.id %>"></div>
 </section>
+
+<template id="user-card-template">
+    <article class="user-card">
+        <div class="user-card-heading">
+            <h2 data-field="name"></h2>
+            <span data-field="role"></span>
+        </div>
+        <dl>
+            <div><dt>Username</dt><dd data-field="username"></dd></div>
+            <div><dt>Email</dt><dd data-field="email"></dd></div>
+        </dl>
+        <div class="user-card-actions">
+            <button type="button" class="edit-user-button" data-action="edit">Edit</button>
+            <button type="button" class="delete-user-button" data-action="delete">Delete</button>
+        </div>
+    </article>
+</template>
+
+<template id="user-edit-template">
+    <article class="user-card user-edit-card">
+        <h2>Edit user</h2>
+        <form class="user-edit-form" novalidate>
+            <input type="hidden" name="id">
+            <label>
+                Name
+                <input type="text" name="name" required>
+            </label>
+            <label>
+                Username
+                <input type="text" name="username" required>
+            </label>
+            <label>
+                Email
+                <input type="email" name="email" required>
+            </label>
+            <p class="user-edit-error" role="alert" hidden></p>
+            <div class="user-card-actions">
+                <button type="submit" class="save-user-button">Save</button>
+                <button type="button" class="cancel-user-button" data-action="cancel">Cancel</button>
+            </div>
+        </form>
+    </article>
+</template>
+
+<script src="/js/users-admin.js" defer></script>
 <%- include('./partials/footer') %>

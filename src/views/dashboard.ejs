@@ -6,9 +6,11 @@
         <p class="dashboard-intro">Your bookings, all in one place.</p>
     </header>
 
-    <nav class="dashboard-admin-links" aria-label="Administration">
-        <a href="/bookings-admin">Booking administration</a>
-        <a href="/users-admin">User administration</a>
+    <nav class="dashboard-admin-links" aria-label="Account and administration">
+        <% if (user.role === 'admin') { %>
+            <a href="/bookings-admin">Booking administration</a>
+        <% } %>
+        <a href="/users-admin"><%= user.role === 'admin' ? 'User administration' : 'My account' %></a>
     </nav>
 
     <section class="dashboard-bookings" aria-labelledby="my-bookings-heading">

@@ -28,7 +28,7 @@ router.get('/500', testErrorPage);
 router.get('/bookings-admin', requirePageRole('admin'), bookingsAdminPage);
 router.get('/admin', requirePageRole('admin'), adminDashboard);
 router.get('/dashboard', requirePageLogin, userDashboard);
-router.get('/users-admin', requirePageRole('admin'), usersAdminPage);
+router.get('/users-admin', requirePageLogin, usersAdminPage);
 
 router.get('/trips', requirePageLogin, renderTripsList);
 router.get('/trips/bookings/schedule/:scheduleId', bookingPage);

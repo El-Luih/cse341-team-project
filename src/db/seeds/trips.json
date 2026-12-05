@@ -160,5 +160,337 @@
             12
         ],
         "imageUrl": "/images/routes/romantic-gorge.png"
+    },
+    {
+        "id": "hokkaido-wilderness",
+        "name": "Hokkaido Wilderness Route",
+        "description": "Cross wide open plains and forested valleys across eastern Hokkaido.",
+        "region": "hokkaido",
+        "startStation": "sapporo",
+        "endStation": "kushiro",
+        "duration": "6 hours",
+        "distance": 322,
+        "highlights": [
+            "Open grasslands",
+            "Lake views",
+            "Wildlife habitats"
+        ],
+        "bestSeason": "summer",
+        "operatingMonths": [
+            5,
+            6,
+            7,
+            8,
+            9
+        ],
+        "imageUrl": "/images/routes/hokkaido-wilderness.png"
+    },
+    {
+        "id": "northern-lakes",
+        "name": "Northern Lakes Line",
+        "description": "Follow peaceful lakes and mountain roads through northern Japan.",
+        "region": "northern",
+        "startStation": "aomori",
+        "endStation": "akita",
+        "duration": "3.5 hours",
+        "distance": 195,
+        "highlights": [
+            "Lake Towada",
+            "Mountain overlooks",
+            "Forest scenery"
+        ],
+        "bestSeason": "spring",
+        "operatingMonths": [
+            3,
+            4,
+            5,
+            6,
+            10,
+            11
+        ],
+        "imageUrl": "/images/routes/northern-lakes.png"
+    },
+    {
+        "id": "fuji-highland",
+        "name": "Fuji Highland Express",
+        "description": "Travel across open highlands with distant views of Mount Fuji.",
+        "region": "central",
+        "startStation": "nagoya",
+        "endStation": "toyama",
+        "duration": "5.5 hours",
+        "distance": 210,
+        "highlights": [
+            "Fuji viewpoints",
+            "Highland bridges",
+            "Clear spring views"
+        ],
+        "bestSeason": "spring",
+        "operatingMonths": [
+            3,
+            4,
+            5,
+            6,
+            9,
+            10,
+            11
+        ],
+        "imageUrl": "/images/routes/fuji-highland.png"
+    },
+    {
+        "id": "nara-temple",
+        "name": "Nara Temple Journey",
+        "description": "Ride through historic towns and temple districts in the Kansai region.",
+        "region": "kansai",
+        "startStation": "osaka",
+        "endStation": "wakayama",
+        "duration": "3 hours",
+        "distance": 96,
+        "highlights": [
+            "Temple gardens",
+            "Historic streets",
+            "Forest shrines"
+        ],
+        "bestSeason": "spring",
+        "operatingMonths": [
+            3,
+            4,
+            5,
+            10,
+            11
+        ],
+        "imageUrl": "/images/routes/nara-temple.png"
+    },
+    {
+        "id": "snow-country",
+        "name": "Snow Country Limited",
+        "description": "Explore deep winter landscapes, snowy tunnels, and mountain hot springs.",
+        "region": "central",
+        "startStation": "nagoya",
+        "endStation": "toyama",
+        "duration": "4 hours",
+        "distance": 168,
+        "highlights": [
+            "Snow tunnels",
+            "Mountain onsens",
+            "Winter villages"
+        ],
+        "bestSeason": "winter",
+        "operatingMonths": [
+            1,
+            2,
+            12
+        ],
+        "imageUrl": "/images/routes/snow-country.png"
+    },
+    {
+        "id": "lake-biwa",
+        "name": "Lake Biwa Coastal Railway",
+        "description": "Follow the shoreline of Lake Biwa with broad water views and riverside towns.",
+        "region": "kansai",
+        "startStation": "osaka",
+        "endStation": "wakayama",
+        "duration": "3.5 hours",
+        "distance": 118,
+        "highlights": [
+            "Lake shoreline",
+            "Coastal towns",
+            "Sunset viewpoints"
+        ],
+        "bestSeason": "summer",
+        "operatingMonths": [
+            5,
+            6,
+            7,
+            8,
+            9
+        ],
+        "imageUrl": "/images/routes/lake-biwa.png"
+    },
+    {
+        "id": "hokkaido-autumn",
+        "name": "Hokkaido Autumn Panorama",
+        "description": "See brilliant autumn forests and vast open valleys across Hokkaido.",
+        "region": "hokkaido",
+        "startStation": "kushiro",
+        "endStation": "sapporo",
+        "duration": "5.5 hours",
+        "distance": 260,
+        "highlights": [
+            "Autumn forests",
+            "Daisetsuzan views",
+            "Wetland crossings"
+        ],
+        "bestSeason": "autumn",
+        "operatingMonths": [
+            9,
+            10,
+            11
+        ],
+        "imageUrl": "/images/routes/hokkaido-autumn.png"
+    },
+    {
+        "id": "pacific-sunset",
+        "name": "Pacific Sunset Line",
+        "description": "Ride along the Pacific coast toward colorful sunset horizons.",
+        "region": "northern",
+        "startStation": "aomori",
+        "endStation": "akita",
+        "duration": "4.5 hours",
+        "distance": 205,
+        "highlights": [
+            "Pacific coast",
+            "Fishing harbors",
+            "Evening sunsets"
+        ],
+        "bestSeason": "summer",
+        "operatingMonths": [
+            5,
+            6,
+            7,
+            8,
+            9
+        ],
+        "imageUrl": "/images/routes/pacific-sunset.png"
+    },
+    {
+        "id": "kumano-canyon",
+        "name": "Kumano Canyon Line",
+        "description": "Travel through secluded river valleys and cedar-covered canyon routes.",
+        "region": "kansai",
+        "startStation": "wakayama",
+        "endStation": "osaka",
+        "duration": "4 hours",
+        "distance": 132,
+        "highlights": [
+            "River valleys",
+            "Cedar forests",
+            "Mountain shrines"
+        ],
+        "bestSeason": "spring",
+        "operatingMonths": [
+            3,
+            4,
+            5,
+            10,
+            11
+        ],
+        "imageUrl": "/images/routes/kumano-canyon.png"
+    },
+    {
+        "id": "matsumoto-valley",
+        "name": "Matsumoto Valley Railway",
+        "description": "Journey through historic castles and green valleys in central Japan.",
+        "region": "central",
+        "startStation": "nagoya",
+        "endStation": "toyama",
+        "duration": "3.8 hours",
+        "distance": 155,
+        "highlights": [
+            "Castle towns",
+            "River views",
+            "Highland scenery"
+        ],
+        "bestSeason": "summer",
+        "operatingMonths": [
+            5,
+            6,
+            7,
+            8,
+            9
+        ],
+        "imageUrl": "/images/routes/matsumoto-valley.png"
+    },
+    {
+        "id": "sea-glass",
+        "name": "Sea Glass Coastal Train",
+        "description": "Discover quiet coves and coastal glass beaches in northern Japan.",
+        "region": "northern",
+        "startStation": "akita",
+        "endStation": "aomori",
+        "duration": "4.2 hours",
+        "distance": 188,
+        "highlights": [
+            "Sea cliffs",
+            "Quiet coves",
+            "Coastal villages"
+        ],
+        "bestSeason": "winter",
+        "operatingMonths": [
+            1,
+            2,
+            12
+        ],
+        "imageUrl": "/images/routes/sea-glass.png"
+    },
+    {
+        "id": "shiretoko-summer",
+        "name": "Shiretoko Summer Explorer",
+        "description": "Travel toward remote Hokkaido wilderness and dramatic coastal scenery.",
+        "region": "hokkaido",
+        "startStation": "kushiro",
+        "endStation": "shibecha",
+        "duration": "4.8 hours",
+        "distance": 230,
+        "highlights": [
+            "Remote coastline",
+            "National park views",
+            "Wildflower fields"
+        ],
+        "bestSeason": "summer",
+        "operatingMonths": [
+            6,
+            7,
+            8,
+            9
+        ],
+        "imageUrl": "/images/routes/shiretoko-summer.png"
+    },
+    {
+        "id": "old-tokaido",
+        "name": "Old Tokaido Heritage Line",
+        "description": "Pass historic post towns and restored stations along a classic travel route.",
+        "region": "central",
+        "startStation": "nagoya",
+        "endStation": "toyama",
+        "duration": "4.7 hours",
+        "distance": 174,
+        "highlights": [
+            "Post towns",
+            "Historic stations",
+            "Traditional streets"
+        ],
+        "bestSeason": "winter",
+        "operatingMonths": [
+            1,
+            2,
+            11,
+            12
+        ],
+        "imageUrl": "/images/routes/old-tokaido.png"
+    },
+    {
+        "id": "bamboo-express",
+        "name": "Bamboo Valley Express",
+        "description": "Glide beside bamboo forests and green river valleys in Kansai.",
+        "region": "kansai",
+        "startStation": "arashiyama",
+        "endStation": "kameoka",
+        "duration": "1 hour",
+        "distance": 24,
+        "highlights": [
+            "Bamboo groves",
+            "River crossings",
+            "Forest tunnels"
+        ],
+        "bestSeason": "summer",
+        "operatingMonths": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+        ],
+        "imageUrl": "/images/routes/bamboo-express.png"
     }
 ]

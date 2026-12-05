@@ -1,7 +1,17 @@
 import {
   getTripById as findTripById,
-  getAllTrips as findAllTrips
+  getPaginatedTrips as findPaginatedTrips
 } from '../models/trips.js';
+
+const allowedSortFields = ['name', 'region', 'bestSeason', 'createdAt'];
+const allowedRegions = ['central', 'northern', 'kansai', 'hokkaido'];
+const allowedSeasons = ['spring', 'summer', 'autumn', 'winter'];
+
+const parsePositiveInteger = (value, defaultValue) => {
+  if (value === undefined) return defaultValue;
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed >= 1 ? parsed : null;
+};
 
 export async function getTripById(req, res) {
   try {
@@ -20,8 +30,94 @@ export async function getTripById(req, res) {
 
 export async function getAllTrips(req, res) {
   try {
-    const trips = await findAllTrips();
-    return res.status(200).json(trips);
+    const page = parsePositiveInteger(req.query.page, 1);
+    const requestedLimit = parsePositiveInteger(req.query.limit, 10);
+
+    if (!page || !requestedLimit || requestedLimit > 50) {
+      return res.status(400).json({
+        errors: [{ field: 'pagination', message: 'page and limit must be positive integers. Maximum limit is 50.' }]
+      });
+    }
+
+    const sort = req.query.sort || 'name';
+    if (!allowedSortFields.includes(sort)) {
+      return res.status(400).json({
+        errors: [{ field: 'sort', message: 'sort is not supported.' }]
+      });
+    }
+
+    const order = req.query.order || 'asc';
+    if (!['asc', 'desc'].includes(order)) {
+      return res.status(400).json({
+        errors: [{ field: 'order', message: 'order must be asc or desc.' }]
+      });
+    }
+
+    const region = req.query.region && req.query.region !== 'all' ? req.query.region : undefined;
+    if (region && !allowedRegions.includes(region)) {
+      return res.status(400).json({
+        errors: [{ field: 'region', message: 'region is not supported.' }]
+      });
+    }
+
+    const season = req.query.season && req.query.season !== 'all' ? req.query.season : undefined;
+    if (season && !allowedSeasons.includes(season)) {
+      return res.status(400).json({
+        errors: [{ field: 'season', message: 'season is not supported.' }]
+      });
+    }
+
+    let searchText = '';
+    if (req.query.q !== undefined) {
+      if (typeof req.query.q !== 'string') {
+        return res.status(400).json({
+          errors: [{ field: 'q', message: 'Search text must be a single string.' }]
+        });
+      }
+
+      searchText = req.query.q.trim();
+      if (searchText.length > 100) {
+        return res.status(400).json({
+          errors: [{ field: 'q', message: 'Search text must be 100 characters or fewer.' }]
+        });
+      }
+    }
+
+    const filter = {};
+    if (region) filter.region = region;
+    if (season) filter.bestSeason = season;
+    if (searchText) filter.$text = { $search: searchText };
+
+    const limit = requestedLimit;
+    const sortDirection = order === 'desc' ? -1 : 1;
+    const { trips, totalItems } = await findPaginatedTrips({
+      filter,
+      page,
+      limit,
+      sort,
+      order: sortDirection
+    });
+
+    const totalPages = Math.ceil(totalItems / limit);
+
+    return res.status(200).json({
+      data: trips,
+      query: {
+        q: searchText,
+        region: region || 'all',
+        season: season || 'all',
+        sort,
+        order
+      },
+      pagination: {
+        page,
+        limit,
+        totalItems,
+        totalPages,
+        hasNextPage: page * limit < totalItems,
+        hasPreviousPage: page > 1
+      }
+    });
   } catch (error) {
     console.error('Error fetching trips:', error);
     return res.status(500).json({ error: 'Failed to fetch trips' });

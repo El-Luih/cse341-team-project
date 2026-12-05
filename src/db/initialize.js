@@ -32,9 +32,16 @@ const initializeDatabase = async (db) => {
     );
   }
 
-  await db.collection('trips').createIndex(
-    { name: 'text', description: 'text' },
-    { name: 'trip_name_description_text' }
+  const tripsCollection = db.collection('trips');
+  const tripIndexes = await tripsCollection.indexes();
+  for (const index of tripIndexes) {
+    const isNameDescriptionTextIndex = index.key?.name === 'text' && index.key?.description === 'text';
+    if (isNameDescriptionTextIndex && index.name !== 'name_text_description_text') {
+      await tripsCollection.dropIndex(index.name);
+    }
+  }
+  await tripsCollection.createIndex(
+    { name: 'text', description: 'text' }
   );
 };
 

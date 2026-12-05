@@ -125,7 +125,7 @@ router.get('/api/trains', trainsApi);
  * @swagger
  * /api/trips:
  *   get:
- *     summary: Retrieve paginated, searchable, and filtered trips
+ *     summary: Retrieve paginated trips
  *     tags:
  *       - Trips
  *     parameters:
@@ -140,22 +140,6 @@ router.get('/api/trains', trainsApi);
  *           type: string
  *         description: Positive integer result limit; default is 10 and maximum is 50
  *       - in: query
- *         name: q
- *         schema:
- *           type: string
- *           maxLength: 100
- *         description: Search text matched against trip names and descriptions
- *       - in: query
- *         name: region
- *         schema:
- *           type: string
- *         description: Allowed values are all, central, northern, kansai, or hokkaido
- *       - in: query
- *         name: season
- *         schema:
- *           type: string
- *         description: Allowed values are all, spring, summer, autumn, or winter
- *       - in: query
  *         name: sort
  *         schema:
  *           type: string
@@ -169,7 +153,7 @@ router.get('/api/trains', trainsApi);
  *       200:
  *         description: Paginated trip data and pagination metadata
  *       400:
- *         description: Invalid pagination, sorting, search, or filter values
+ *         description: Invalid pagination or sort values
  *       401:
  *         description: Authentication required
  *       500:

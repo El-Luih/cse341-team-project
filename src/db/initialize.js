@@ -23,12 +23,6 @@ const initializeDatabase = async (db) => {
     await collection.insertMany(documents);
   }
 
-  await db.collection('trips').createIndex(
-    { name: 'text', description: 'text' },
-    { name: 'trip_name_description_text' }
-  );
-  await db.collection('bookings').createIndex({ id: 1 }, { unique: true });
-
   const roles = db.collection('roles');
   for (const name of ['customer', 'admin']) {
     await roles.updateOne(

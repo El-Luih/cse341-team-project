@@ -55,7 +55,6 @@ const hookTrainsCatalog = async () => {
 let tripsCatalog = [];
 let tripsPagination = null;
 let tripsPage = 1;
-let tripSearchTimer = null;
 
 const renderTripsCatalog = () => {
     const listEl = document.getElementById('trips-list');
@@ -110,9 +109,6 @@ const loadTripsCatalog = async (page = tripsPage) => {
     const prevEl = document.getElementById('trips-prev');
     const nextEl = document.getElementById('trips-next');
     const pageStatusEl = document.getElementById('trips-page-status');
-    const regionSelect = document.getElementById('region-filter');
-    const seasonSelect = document.getElementById('season-filter');
-    const searchInput = document.getElementById('trip-search');
 
     tripsPage = page;
     if (loadingEl) loadingEl.hidden = false;
@@ -122,13 +118,8 @@ const loadTripsCatalog = async (page = tripsPage) => {
         page: String(tripsPage),
         limit: '10',
         sort: 'name',
-        order: 'asc',
-        region: regionSelect?.value || 'all',
-        season: seasonSelect?.value || 'all'
+        order: 'asc'
     });
-
-    const searchText = searchInput?.value.trim() || '';
-    if (searchText) params.set('q', searchText);
 
     try {
         const response = await fetch(`/api/trips?${params.toString()}`);
@@ -164,18 +155,9 @@ const hookTripsCatalog = () => {
     const listEl = document.getElementById('trips-list');
     if (!listEl) return;
 
-    const regionSelect = document.getElementById('region-filter');
-    const seasonSelect = document.getElementById('season-filter');
-    const searchInput = document.getElementById('trip-search');
     const prevEl = document.getElementById('trips-prev');
     const nextEl = document.getElementById('trips-next');
 
-    regionSelect?.addEventListener('change', () => loadTripsCatalog(1));
-    seasonSelect?.addEventListener('change', () => loadTripsCatalog(1));
-    searchInput?.addEventListener('input', () => {
-        window.clearTimeout(tripSearchTimer);
-        tripSearchTimer = window.setTimeout(() => loadTripsCatalog(1), 300);
-    });
     prevEl?.addEventListener('click', () => {
         if (tripsPagination?.hasPreviousPage) loadTripsCatalog(tripsPage - 1);
     });

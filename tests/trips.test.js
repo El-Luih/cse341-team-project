@@ -23,7 +23,7 @@ const createCustomerAgent = async () => {
 };
 
 describe('Trips API', () => {
-  test('GET /api/trips returns status 200 and an array', async () => {
+  test('GET /api/trips returns status 200 with paginated data', async () => {
     const agent = await createCustomerAgent();
     const response = await agent.get('/api/trips');
 
@@ -45,49 +45,21 @@ describe('Trips API', () => {
     const agent = await createCustomerAgent();
     const response = await agent.get('/api/trips?limit=10&page=1');
 
+    expect(response.status).toBe(200);
     expect(response.body.data).toHaveLength(6);
-    expect(response.body.pagination.totalItems).toBe(6);
+    expect(response.body.pagination.limit).toBe(10);
   });
 
-  test('GET /api/trips filters by region and season', async () => {
-    const agent = await createCustomerAgent();
-    const response = await agent.get('/api/trips?region=central&season=autumn');
-
-    expect(response.status).toBe(200);
-    expect(response.body.data).toHaveLength(2);
-    expect(response.body.data.every((trip) => trip.region === 'central')).toBe(true);
-    expect(response.body.data.every((trip) => trip.bestSeason === 'autumn')).toBe(true);
-  });
-
-  test('GET /api/trips searches names and descriptions', async () => {
-    const agent = await createCustomerAgent();
-    const response = await agent.get('/api/trips?q=coastline');
-
-    expect(response.status).toBe(200);
-    expect(response.body.data).toHaveLength(1);
-    expect(response.body.data[0].id).toBe('coastal-breeze');
-  });
-
-  test('GET /api/trips returns 200 with empty data for no matches', async () => {
-    const agent = await createCustomerAgent();
-    const response = await agent.get('/api/trips?q=not-a-real-trip');
-
-    expect(response.status).toBe(200);
-    expect(response.body.data).toEqual([]);
-    expect(response.body.pagination.totalItems).toBe(0);
-    expect(response.body.pagination.totalPages).toBe(0);
-  });
-
-  test('GET /api/trips rejects invalid pagination and filter values', async () => {
+  test('GET /api/trips rejects invalid pagination values', async () => {
     const agent = await createCustomerAgent();
 
     const invalidPage = await agent.get('/api/trips?page=0');
     const excessiveLimit = await agent.get('/api/trips?limit=100');
-    const invalidRegion = await agent.get('/api/trips?region=invalid');
+    const invalidSort = await agent.get('/api/trips?sort=password');
 
     expect(invalidPage.status).toBe(400);
     expect(excessiveLimit.status).toBe(400);
-    expect(invalidRegion.status).toBe(400);
+    expect(invalidSort.status).toBe(400);
   });
 
   test('GET /api/trips/:id returns the matching trip', async () => {

@@ -160,13 +160,50 @@
     },
     "/api/trips": {
       "get": {
-        "summary": "Retrieve all trips",
+        "summary": "Retrieve paginated trips",
         "tags": [
           "Trips"
         ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Positive integer page number; default is 1"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Positive integer result limit; default is 10 and maximum is 50"
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Allowed values are name, region, bestSeason, or createdAt"
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Allowed values are asc or desc"
+          }
+        ],
         "responses": {
           "200": {
-            "description": "An array of trip records"
+            "description": "Paginated trip data and pagination metadata"
+          },
+          "400": {
+            "description": "Invalid pagination or sort values"
           },
           "401": {
             "description": "Authentication required"

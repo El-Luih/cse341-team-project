@@ -23,14 +23,43 @@ const createCustomerAgent = async () => {
 };
 
 describe('Trips API', () => {
-  test('GET /api/trips returns status 200 and an array', async () => {
+  test('GET /api/trips returns status 200 with paginated data', async () => {
     const agent = await createCustomerAgent();
     const response = await agent.get('/api/trips');
 
     expect(response.status).toBe(200);
     expect(response.headers['content-type']).toContain('application/json');
-    expect(response.body).toBeInstanceOf(Array);
-    expect(response.body).toHaveLength(6);
+    expect(response.body.data).toBeInstanceOf(Array);
+    expect(response.body.data).toHaveLength(6);
+    expect(response.body.pagination).toEqual(expect.objectContaining({
+      page: 1,
+      limit: 10,
+      totalItems: 6,
+      totalPages: 1,
+      hasNextPage: false,
+      hasPreviousPage: false
+    }));
+  });
+
+  test('GET /api/trips paginates in result sets of 10', async () => {
+    const agent = await createCustomerAgent();
+    const response = await agent.get('/api/trips?limit=10&page=1');
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toHaveLength(6);
+    expect(response.body.pagination.limit).toBe(10);
+  });
+
+  test('GET /api/trips rejects invalid pagination values', async () => {
+    const agent = await createCustomerAgent();
+
+    const invalidPage = await agent.get('/api/trips?page=0');
+    const excessiveLimit = await agent.get('/api/trips?limit=100');
+    const invalidSort = await agent.get('/api/trips?sort=password');
+
+    expect(invalidPage.status).toBe(400);
+    expect(excessiveLimit.status).toBe(400);
+    expect(invalidSort.status).toBe(400);
   });
 
   test('GET /api/trips/:id returns the matching trip', async () => {

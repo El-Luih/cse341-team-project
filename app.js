@@ -16,7 +16,8 @@ const app = express();
 
 app.get('/api-docs.json', (req, res) => res.json(swaggerSpec));
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
-    customSiteTitle: 'Kizuna Rail API Documentation'
+    customSiteTitle: 'Kizuna Rail API Documentation',
+    tryItOutEnabled: true
 }));
 
 // Add version info to res.locals for access in templates.

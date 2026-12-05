@@ -1,0 +1,30 @@
+CSE 341 Trip List Pagination Walkthrough
+Pull Request 1 — Approximate length: 2 minutes 30 seconds
+
+[0:00–0:15] Introduction
+“Hi, I’m demonstrating Pull Request 1 for the trip list: pagination. The feature lets the application return trips in smaller result sets and allows a client to move through the results without downloading every trip at once.”
+
+[0:15–0:45] Demonstrate the feature
+“First, I’ll open the protected /trips page. The browser initially requests /api/trips?page=1&limit=10 and displays up to ten trip cards. The page also shows a status identifying the current page and total pages.
+
+I’ll use the Next button to request page two and the Previous button to return to page one. The previous and next controls are disabled when their corresponding pages do not exist. The trip data changes while the page shell and card template remain loaded.
+
+I’ll also open Swagger and use Try it out for GET /api/trips. I’ll demonstrate a valid page and limit, then an invalid value such as page=0 or limit=100. The API should return a JSON 400 response rather than exposing an invalid database query.”
+
+[0:45–1:35] Show and explain the code
+“In src/controllers/trips.js, getAllTrips parses page and limit from query strings. Query values arrive as strings, so parsePositiveInteger converts them and verifies that they are positive integers. The controller rejects an excessive limit above fifty and also allowlists supported sort fields and asc or desc order values. That keeps invalid HTTP concerns out of the model.
+
+The trusted values are passed to getPaginatedTrips in src/models/trips.js. The model calculates skip as (page minus 1) times limit. It uses Promise.all to run one sorted query with skip and limit and a second count query. This reduces database work from sequential operations and gives the response both the displayed records and the total result count.
+
+In src/views/trips/list.ejs, the template contains the trip-card template, loading state, page status, and Previous and Next buttons. The page does not receive the trip records from EJS.
+
+In public/js/main.js, loadTripsCatalog builds URLSearchParams with page, limit, sort, and order. It fetches /api/trips, stores the response data and pagination metadata, renders the cards, updates Page X of Y, and uses hasPreviousPage and hasNextPage to enable or disable controls.”
+
+[1:35–2:15] First decision: pagination limits
+“A first decision was which pagination parameters and limits to use. I selected page, limit, sort, and order. The defaults are page one and limit ten, with a maximum limit of fifty. Alternatives included cursor-based pagination or exposing unlimited results. Cursor pagination is useful for frequently changing or very large collections, but this small trip list and the course requirement fit page-based pagination. Unlimited results would be simpler, but it could become slow and transfer too much data. The ten-result page size matches the Pull Request requirement, while the fifty-result maximum protects the endpoint.”
+
+[2:15–2:55] Second decision: paginated response metadata
+“A second decision was how to return pagination information. I chose a JSON object containing data, query, and pagination rather than returning a plain array or placing metadata only in HTTP headers. A plain array is easy to read but does not tell the client the total page count or whether to enable Next and Previous. Headers are possible, but they are less convenient for browser JavaScript and Swagger testing. The response object includes page, limit, totalItems, totalPages, hasNextPage, and hasPreviousPage, giving the client enough information to render controls reliably. It also describes the sort and order used for the request.”
+
+[2:55–3:00] Closing
+“That completes the Pull Request 1 pagination implementation. Thank you.”

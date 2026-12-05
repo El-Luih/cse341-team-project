@@ -107,4 +107,53 @@ describe('Trips API', () => {
     expect(oneTrip.status).toBe(401);
     expect(oneTrip.body).toEqual({ error: 'Authentication required' });
   });
+
+  test('GET /api/trips filters by region and season', async () => {
+    const agent = await createCustomerAgent();
+    const response = await agent.get('/api/trips?region=central&season=autumn');
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toHaveLength(2);
+    expect(response.body.data.every((trip) => trip.region === 'central')).toBe(true);
+    expect(response.body.data.every((trip) => trip.bestSeason === 'autumn')).toBe(true);
+  });
+
+  test('GET /api/trips searches trip names and descriptions', async () => {
+    const agent = await createCustomerAgent();
+    const response = await agent.get('/api/trips?q=coastline');
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toHaveLength(1);
+    expect(response.body.data[0].id).toBe('coastal-breeze');
+  });
+
+  test('GET /api/trips combines filters with pagination', async () => {
+    const agent = await createCustomerAgent();
+    const response = await agent.get('/api/trips?region=kansai&season=autumn&page=1&limit=10');
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toHaveLength(1);
+    expect(response.body.data[0].id).toBe('romantic-gorge');
+    expect(response.body.pagination.totalItems).toBe(1);
+  });
+
+  test('GET /api/trips returns empty data for no filter matches', async () => {
+    const agent = await createCustomerAgent();
+    const response = await agent.get('/api/trips?q=not-a-real-trip');
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toEqual([]);
+    expect(response.body.pagination.totalItems).toBe(0);
+    expect(response.body.pagination.totalPages).toBe(0);
+  });
+
+  test('GET /api/trips rejects invalid filter values', async () => {
+    const agent = await createCustomerAgent();
+
+    const invalidRegion = await agent.get('/api/trips?region=invalid');
+    const invalidSeason = await agent.get('/api/trips?season=invalid');
+
+    expect(invalidRegion.status).toBe(400);
+    expect(invalidSeason.status).toBe(400);
+  });
 });

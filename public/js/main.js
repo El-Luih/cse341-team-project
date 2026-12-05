@@ -55,6 +55,7 @@ const hookTrainsCatalog = async () => {
 let tripsCatalog = [];
 let tripsPagination = null;
 let tripsPage = 1;
+let tripSearchTimer = null;
 
 const renderTripsCatalog = () => {
     const listEl = document.getElementById('trips-list');
@@ -109,6 +110,9 @@ const loadTripsCatalog = async (page = tripsPage) => {
     const prevEl = document.getElementById('trips-prev');
     const nextEl = document.getElementById('trips-next');
     const pageStatusEl = document.getElementById('trips-page-status');
+    const regionSelect = document.getElementById('region-filter');
+    const seasonSelect = document.getElementById('season-filter');
+    const searchInput = document.getElementById('trip-search');
 
     tripsPage = page;
     if (loadingEl) loadingEl.hidden = false;
@@ -118,8 +122,13 @@ const loadTripsCatalog = async (page = tripsPage) => {
         page: String(tripsPage),
         limit: '10',
         sort: 'name',
-        order: 'asc'
+        order: 'asc',
+        region: regionSelect?.value || 'all',
+        season: seasonSelect?.value || 'all'
     });
+
+    const searchText = searchInput?.value.trim() || '';
+    if (searchText) params.set('q', searchText);
 
     try {
         const response = await fetch(`/api/trips?${params.toString()}`);
@@ -157,12 +166,21 @@ const hookTripsCatalog = () => {
 
     const prevEl = document.getElementById('trips-prev');
     const nextEl = document.getElementById('trips-next');
+    const regionSelect = document.getElementById('region-filter');
+    const seasonSelect = document.getElementById('season-filter');
+    const searchInput = document.getElementById('trip-search');
 
     prevEl?.addEventListener('click', () => {
         if (tripsPagination?.hasPreviousPage) loadTripsCatalog(tripsPage - 1);
     });
     nextEl?.addEventListener('click', () => {
         if (tripsPagination?.hasNextPage) loadTripsCatalog(tripsPage + 1);
+    });
+    regionSelect?.addEventListener('change', () => loadTripsCatalog(1));
+    seasonSelect?.addEventListener('change', () => loadTripsCatalog(1));
+    searchInput?.addEventListener('input', () => {
+        window.clearTimeout(tripSearchTimer);
+        tripSearchTimer = window.setTimeout(() => loadTripsCatalog(1), 300);
     });
 
     loadTripsCatalog(1);

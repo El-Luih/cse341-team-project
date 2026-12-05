@@ -1,8 +1,32 @@
 <%- include('../partials/header') %>
 <h1><%- title %></h1>
 
+<div id="filters">
+    Search by Region:
+    <select id="region-filter">
+        <option value="all">All Regions</option>
+        <option value="central">Central</option>
+        <option value="northern">Northern</option>
+        <option value="kansai">Kansai</option>
+        <option value="hokkaido">Hokkaido</option>
+    </select>
+
+    Search by Season:
+    <select id="season-filter">
+        <option value="all">Any Season</option>
+        <option value="spring">Spring</option>
+        <option value="summer">Summer</option>
+        <option value="autumn">Autumn</option>
+        <option value="winter">Winter</option>
+    </select>
+
+    <label for="trip-search">Keyword:</label>
+    <input id="trip-search" type="search" maxlength="100" placeholder="Search trip names or descriptions">
+</div>
+
 <div class="trips-state" id="trips-loading">Loading trips...</div>
 <div class="trips-state trips-error" id="trips-error" hidden></div>
+<div class="trips-state" id="trips-empty" hidden>No trips match your search.</div>
 <div class="routes-grid" id="trips-list"></div>
 
 <nav class="trips-pagination" id="trips-pagination" aria-label="Trip list pagination" hidden>

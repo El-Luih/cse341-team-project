@@ -4,6 +4,8 @@ import {
 } from '../models/trips.js';
 
 const allowedSortFields = ['name', 'region', 'bestSeason', 'createdAt'];
+const allowedRegions = ['central', 'northern', 'kansai', 'hokkaido'];
+const allowedSeasons = ['spring', 'summer', 'autumn', 'winter'];
 
 const parsePositiveInteger = (value, defaultValue) => {
   if (value === undefined) return defaultValue;
@@ -51,7 +53,40 @@ export async function getAllTrips(req, res) {
       });
     }
 
+    const region = req.query.region && req.query.region !== 'all' ? req.query.region : undefined;
+    if (region && !allowedRegions.includes(region)) {
+      return res.status(400).json({
+        errors: [{ field: 'region', message: 'region is not supported.' }]
+      });
+    }
+
+    const season = req.query.season && req.query.season !== 'all' ? req.query.season : undefined;
+    if (season && !allowedSeasons.includes(season)) {
+      return res.status(400).json({
+        errors: [{ field: 'season', message: 'season is not supported.' }]
+      });
+    }
+
+    let searchText = '';
+    if (req.query.q !== undefined) {
+      if (typeof req.query.q !== 'string') {
+        return res.status(400).json({
+          errors: [{ field: 'q', message: 'Search text must be a single string.' }]
+        });
+      }
+
+      searchText = req.query.q.trim();
+      if (searchText.length > 100) {
+        return res.status(400).json({
+          errors: [{ field: 'q', message: 'Search text must be 100 characters or fewer.' }]
+        });
+      }
+    }
+
     const filter = {};
+    if (region) filter.region = region;
+    if (season) filter.bestSeason = season;
+    if (searchText) filter.$text = { $search: searchText };
 
     const limit = requestedLimit;
     const sortDirection = order === 'desc' ? -1 : 1;
@@ -68,6 +103,9 @@ export async function getAllTrips(req, res) {
     return res.status(200).json({
       data: trips,
       query: {
+        q: searchText,
+        region: region || 'all',
+        season: season || 'all',
         sort,
         order
       },

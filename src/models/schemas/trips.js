@@ -72,6 +72,8 @@ const tripSchema = new mongoose.Schema(
     }
 );
 
+tripSchema.index({ name: 'text', description: 'text' });
+
 const Trip = mongoose.models.Trip || mongoose.model("Trip", tripSchema);
 
 export default Trip;

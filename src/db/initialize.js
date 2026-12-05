@@ -31,6 +31,11 @@ const initializeDatabase = async (db) => {
       { upsert: true }
     );
   }
+
+  await db.collection('trips').createIndex(
+    { name: 'text', description: 'text' },
+    { name: 'trip_name_description_text' }
+  );
 };
 
 export { initializeDatabase, starterCollections };

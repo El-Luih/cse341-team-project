@@ -1,6 +1,9 @@
 import {
   getTripById as findTripById,
-  getPaginatedTrips as findPaginatedTrips
+  getPaginatedTrips as findPaginatedTrips,
+  createTrip as addTrip,
+  updateTrip as editTrip,
+  deleteTrip as removeTrip
 } from '../models/trips.js';
 
 const allowedSortFields = ['name', 'region', 'bestSeason', 'createdAt'];
@@ -146,5 +149,53 @@ export async function renderTripDetails(req, res, next) {
     });
   } catch (error) {
     return next(error);
+  }
+}
+
+export async function createTrip(req, res) {
+  try {
+    const trip = await addTrip(req.body);
+    return res.status(201).json(trip);
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({ error: 'Trip ID is already in use' });
+    }
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ error: error.message });
+    }
+    console.error('Error creating trip:', error);
+    return res.status(500).json({ error: 'Failed to create trip' });
+  }
+}
+
+export async function updateTrip(req, res) {
+  try {
+    const trip = await editTrip(req.params.id, req.body);
+    if (!trip) {
+      return res.status(404).json({ error: 'Trip not found' });
+    }
+    return res.status(200).json(trip);
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({ error: 'Trip ID is already in use' });
+    }
+    if (error.name === 'ValidationError' || error.name === 'CastError') {
+      return res.status(400).json({ error: error.message });
+    }
+    console.error('Error updating trip:', error);
+    return res.status(500).json({ error: 'Failed to update trip' });
+  }
+}
+
+export async function deleteTrip(req, res) {
+  try {
+    const trip = await removeTrip(req.params.id);
+    if (!trip) {
+      return res.status(404).json({ error: 'Trip not found' });
+    }
+    return res.status(204).end();
+  } catch (error) {
+    console.error('Error deleting trip:', error);
+    return res.status(500).json({ error: 'Failed to delete trip' });
   }
 }

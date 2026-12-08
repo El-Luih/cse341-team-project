@@ -237,6 +237,155 @@
             "description": "Unexpected server or database error"
           }
         }
+      },
+      "post": {
+        "summary": "Create a new trip",
+        "description": "Only administrators can create trips.",
+        "tags": [
+          "Trips"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "region",
+                  "bestSeason",
+                  "description"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "region": {
+                    "type": "string"
+                  },
+                  "bestSeason": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Trip created"
+          },
+          "400": {
+            "description": "Invalid trip data"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator role required"
+          },
+          "500": {
+            "description": "Unexpected server or database error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update an existing trip",
+        "description": "Only administrators can update trips.",
+        "tags": [
+          "Trips"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "region": {
+                    "type": "string"
+                  },
+                  "bestSeason": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Trip updated"
+          },
+          "400": {
+            "description": "Invalid ID or trip data"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator role required"
+          },
+          "404": {
+            "description": "Trip not found"
+          },
+          "500": {
+            "description": "Unexpected server or database error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a trip",
+        "description": "Only administrators can delete trips.",
+        "tags": [
+          "Trips"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Trip deleted"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator role required"
+          },
+          "404": {
+            "description": "Trip not found"
+          },
+          "500": {
+            "description": "Unexpected server or database error"
+          }
+        }
       }
     },
     "/api/trips/{id}": {

@@ -22,3 +22,20 @@ export async function getPaginatedTrips({ filter = {}, page, limit, sort, order 
 export async function getAllTrips() {
   return Trip.find({}).lean();
 }
+
+export async function createTrip(tripData) {
+  const trip = await Trip.create(tripData);
+  return trip.toObject();
+}
+
+export async function updateTrip(id, updates) {
+  return Trip.findOneAndUpdate(
+    { id },
+    { $set: updates },
+    { new: true, runValidators: true }
+  ).lean();
+}
+
+export async function deleteTrip(id) {
+  return Trip.findOneAndDelete({ id }).lean();
+}

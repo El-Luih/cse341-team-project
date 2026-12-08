@@ -165,7 +165,7 @@ describe('Trips API', () => {
     expect(invalidSeason.status).toBe(400);
   });
 
-  test('administrator can create a trip and the trip is saved in MongoDB', async () => {
+  test('POST /api/trips allows administrators to create a trip saved in MongoDB', async () => {
     const agent = await createAccountAgent('admin');
     const tripData = {
       id: 'test-mountain-line',
@@ -196,7 +196,7 @@ describe('Trips API', () => {
     expect(savedTrip.description).toBe(tripData.description);
   });
 
-  test('administrator can update a seeded trip and the MongoDB document changes', async () => {
+  test('PATCH /api/trips/:id allows administrators to update a seeded trip in MongoDB', async () => {
     const agent = await createAccountAgent('admin');
 
     const response = await agent.patch('/api/trips/alpine-panorama').send({
@@ -212,7 +212,7 @@ describe('Trips API', () => {
     expect(savedTrip.description).toBe('Updated panoramic alpine journey.');
   });
 
-  test('administrator can delete a seeded trip and MongoDB has no remaining record', async () => {
+  test('DELETE /api/trips/:id allows administrators to delete a seeded trip from MongoDB', async () => {
     const agent = await createAccountAgent('admin');
 
     const response = await agent.delete('/api/trips/alpine-panorama');
@@ -221,7 +221,7 @@ describe('Trips API', () => {
     expect(await Trip.findOne({ id: 'alpine-panorama' })).toBeNull();
   });
 
-  test('anonymous users cannot create, update, or delete trips', async () => {
+  test('POST, PATCH, and DELETE /api/trips reject anonymous users', async () => {
     const createResponse = await request(app).post('/api/trips').send({ name: 'Anonymous Trip' });
     const updateResponse = await request(app).patch('/api/trips/alpine-panorama').send({ name: 'Denied Update' });
     const deleteResponse = await request(app).delete('/api/trips/alpine-panorama');
@@ -231,7 +231,7 @@ describe('Trips API', () => {
     expect(deleteResponse.status).toBe(401);
   });
 
-  test('authenticated customers cannot create, update, or delete trips', async () => {
+  test('POST, PATCH, and DELETE /api/trips reject authenticated customers', async () => {
     const agent = await createAccountAgent('customer');
 
     const createResponse = await agent.post('/api/trips').send({ name: 'Customer Trip' });
